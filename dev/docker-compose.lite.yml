@@ -17,15 +17,8 @@ services:
       - ../source/:/go/src/github.com/torusresearch/statping/source/
       - ../types/:/go/src/github.com/torusresearch/statping/types/
       - ../utils/:/go/src/github.com/torusresearch/statping/utils/
-    environment:
-      DB_CONN: sqlite
-      API_SECRET: exampleapisecret
-      NAME: Statping
-      DOMAIN: http://localhost:8585
-      DESCRIPTION: This is a dev environment with auto reloading!
-      ADMIN_USER: admin
-      ADMIN_PASSWORD: admin
-      PORT: 8585
+    env_file:
+      - 'dev.env'
     ports:
       - 8888:8888
       - 8585:8585

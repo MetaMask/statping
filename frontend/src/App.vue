@@ -1,5 +1,8 @@
 <template>
-  <div id="app">
+  <div
+    id="app"
+    data-app
+  >
     <Navbar v-if="isIndexPage" />
     <router-view
       v-if="loaded"
@@ -18,14 +21,12 @@
 </template>
 
 <script>
-// import Footer from "./components/Index/Footer";
 import Navbar from './components/Index/Navbar';
 import VueSimpleSpinner from 'vue-simple-spinner';
 
 export default {
     name: 'App',
     components: {
-    // Footer,
         Navbar,
         VueSimpleSpinner
     },
@@ -47,7 +48,6 @@ export default {
         await this.$store.dispatch('loadCore');
 
         this.$i18n.locale = this.core.language || 'en';
-        // this.$i18n.locale = "ru";
 
         if (!this.core.setup) {
             this.$router.push('/setup');

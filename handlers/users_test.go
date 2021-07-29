@@ -1,9 +1,9 @@
 package handlers
 
 import (
+	"github.com/statping/statping/utils"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	"github.com/statping/statping/utils"
 	"net/url"
 	"testing"
 )

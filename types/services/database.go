@@ -2,12 +2,11 @@ package services
 
 import (
 	"fmt"
-	"sort"
-
 	"github.com/statping/statping/database"
 	"github.com/statping/statping/types/errors"
 	"github.com/statping/statping/types/metrics"
 	"github.com/statping/statping/utils"
+	"sort"
 )
 
 var (
@@ -101,6 +100,19 @@ func AllInOrder() []Service {
 func AllMetadataInOrder() []Service {
 	var services []Service
 	for _, service := range allServices {
+		services = append(services, *service)
+	}
+	sort.Sort(ServiceOrder(services))
+	return services
+}
+
+func ForGroup(groupID int) []Service {
+	var services []Service
+	for _, service := range allServices {
+		if service.GroupId != groupID {
+			continue
+		}
+		//service.UpdateStatsMetadata()
 		services = append(services, *service)
 	}
 	sort.Sort(ServiceOrder(services))

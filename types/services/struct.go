@@ -10,6 +10,14 @@ import (
 	"github.com/statping/statping/types/null"
 )
 
+const (
+	Online        = "Online"
+	Operational   = "Operational"
+	Degraded      = "Degraded"
+	PartialOutage = "Partial Outage"
+	MajorOutage   = "Major Outage"
+)
+
 // Service is the main struct for Services
 type Service struct {
 	Id                  int64                 `gorm:"primary_key;column:id" json:"id" yaml:"id"`
@@ -41,6 +49,9 @@ type Service struct {
 	PingTime            int64                 `gorm:"-" json:"ping_time" yaml:"-"`
 	Online24Hours       float32               `gorm:"-" json:"online_24_hours" yaml:"-"`
 	Online7Days         float32               `gorm:"-" json:"online_7_days" yaml:"-"`
+	Online30Days        float32               `gorm:"-" json:"online_30_days" yaml:"-"`
+	OnlinePastHour      float32               `gorm:"-" json:"online_past_hour" yaml:"-"`
+	Status              string                `gorm:"-" json:"status" yaml:"-"`
 	AvgResponse         int64                 `gorm:"-" json:"avg_response" yaml:"-"`
 	FailuresLast24Hours int                   `gorm:"-" json:"failures_24_hours" yaml:"-"`
 	Running             chan bool             `gorm:"-" json:"-" yaml:"-"`
