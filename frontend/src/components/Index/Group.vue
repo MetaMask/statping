@@ -1,25 +1,38 @@
 <template>
   <!-- Group -->
   <!-- torusstatus V5 -->
-  <div class="col-12 full-col-12">
-    <VExpansionPanelHeader>
-      {{ group.name }}
-      <span
-        class="py-1 px-3 ml-auto float-right"
-        :class="{ 'operational' : group.status === 'Operational', 'degraded': group.status === 'Degraded', 'partial-outage': group.status === 'Partial Outage','major-outage': group.status === 'Major Outage'}"
+  <VExpansionPanel>
+    <VExpansionPanelHeader expand-icon="$subgroup">
+      <div
+        class="d-flex"
+        :style="{ alignItems: 'center' }"
       >
-        {{ group.status }}
-      </span>
+        <div class="font-4 font-weight-bold text-left">
+          {{ group.name }}
+        </div>
+        <div
+          class="py-1 px-3 ml-auto torus-font-3 font-weight-bold"
+          :class="{ 'operational' : group.status === 'Operational', 'degraded': group.status === 'Degraded', 'partial-outage': group.status === 'Partial Outage','major-outage': group.status === 'Major Outage'}"
+        >
+          {{ group.status }}
+        </div>
+      </div>
     </VExpansionPanelHeader>
     <VExpansionPanelContent>
       <div
-        class="row"
-        :style=" isLoading? 'display:none' : ''"
+        v-show="isLoading"
+        class="pt-3"
+      >
+        <VueSimpleSpinner size="small" />
+      </div>
+      <div
+        v-show="!isLoading"
+        class="row py-4 mb-n4"
       >
         <div
           v-for="(service, index) in $store.getters.servicesInGroup(group.id)"
           :key="index"
-          class="col-sm-12 col-lg-4 mb-4"
+          class="col-sm-12 col-lg-4"
         >
           <Service
             :service="service"
@@ -28,13 +41,8 @@
           />
         </div>
       </div>
-      <div :style=" isLoading? '' : 'display:none'">
-        <template>
-          <VueSimpleSpinner size="small" />
-        </template>
-      </div>
     </VExpansionPanelContent>
-  </div>
+  </VExpansionPanel>
 </template>
 
 <script>
@@ -76,13 +84,6 @@ export default {
 </script>
 
 <style scoped>
-.torus-service {
-    background: #ffffff;
-    border: 1px solid #f2f2f2;
-    box-sizing: border-box;
-    box-shadow: 0px 14px 28px rgba(46, 91, 255, 0.06);
-    border-radius: 6px;
-}
 .badge {
     background: #2dcc70;
     border-radius: 3px;
@@ -98,5 +99,23 @@ export default {
 }
 .major-outage {
   color: #FB4A61;
+}
+
+/* Panel */
+.v-expansion-panel:not(:first-child) {
+  margin-top: 16px;
+}
+.v-expansion-panel:not(:first-child):after {
+  border-top: 0;
+}
+.v-expansion-panel--active+.v-expansion-panel {
+  margin-top: 64px;
+}
+.v-expansion-panel-header {
+  background: #FFFFFF;
+  border: 0;
+  box-sizing: border-box;
+  box-shadow: 0px 14px 28px rgba(3, 100, 255, 0.06);
+  border-radius: 6px;
 }
 </style>

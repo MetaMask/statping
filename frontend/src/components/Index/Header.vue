@@ -6,7 +6,7 @@
     >
       Status Page
     </h1>
-    <div class="col-12 mb-5 header-desc font-1">
+    <div class="col-12 mb-5 header-desc font-2">
       <p class="mb-4">
         This is Torus' service status notification page where you can get all the real-time information on health status on all the services and systems. For any service interruption, we will post it here with transparency so you can follow along.
       </p>

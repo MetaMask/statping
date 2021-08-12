@@ -4,9 +4,16 @@
 
     <!-- Overall system status -->
     <!-- torusstatus V5 -->
-    <div v-if="$store.getters.isSystemFullyOperational">
-      All Systems Operational
-    </div>    
+    <VAlert
+      v-if="$store.getters.isSystemFullyOperational"
+      class="alert-success"
+      :class="$vuetify.breakpoint.xsOnly ? 'mx-3' : ''"
+      type="success"
+    >
+      <span class="torus-font-3 font-weight-bold">
+        All Systems Operational
+      </span>
+    </VAlert>
 
     <div class="col-12 full-col-12">
       <MessageBlock
@@ -16,17 +23,15 @@
       />
     </div>
 
-
     <!-- Groups -->
     <!-- torusstatus V5 -->
-    <div>
+    <div :class="$vuetify.breakpoint.xsOnly ? 'mx-3' : ''">
       <VExpansionPanels>
-        <VExpansionPanel
+        <Group
           v-for="group in groups"
           :key="group.id"
-        >
-          <Group :group="group" />
-        </VExpansionPanel>
+          :group="group"
+        />
       </VExpansionPanels>
     </div>
   </div>
@@ -132,5 +137,33 @@ export default {
 }
 .fade-enter, .fade-leave-to /* .fade-leave-active below version 2.1.8 */ {
     opacity: 0;
+}
+
+.v-alert.alert-success {
+    background: #FFFFFF;
+    border: 1px solid #2DCC70;
+    box-sizing: border-box;
+    box-shadow: 0px 14px 28px rgba(46, 91, 255, 0.06);
+    border-radius: 6px;
+    padding-left: 16px 20px;
+}
+
+.v-alert.alert-success ::v-deep .v-alert__content {
+    padding-left: 16px;
+    color: #0F1222;
+}
+.v-alert.alert-success ::v-deep .v-icon {
+    color: #2DCC70;
+}
+
+/* Panels */
+.theme--light.v-expansion-panels .v-expansion-panel {
+    background-color: #F4F4F4;
+    border: 1px solid #F4F4F4;
+    box-sizing: border-box;
+    border-radius: 6px;
+}
+.theme--light.v-expansion-panels .v-expansion-panel::before {
+    box-shadow: none;
 }
 </style>

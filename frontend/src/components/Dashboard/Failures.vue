@@ -61,11 +61,11 @@
             </thead>
             <tbody>
             <tr v-for="(failure, index) in failures" :key="index">
-                <th class="font-1" scope="row">{{failure.id}}</th>
-                <td class="font-1">{{failure.issue}}</td>
-                <td class="font-1">{{failure.error_code}}</td>
-                <td class="font-1">{{humanTime(failure.ping)}}</td>
-                <td class="font-1">{{ago(failure.created_at)}}</td>
+                <th class="font-2" scope="row">{{failure.id}}</th>
+                <td class="font-2">{{failure.issue}}</td>
+                <td class="font-2">{{failure.error_code}}</td>
+                <td class="font-2">{{humanTime(failure.ping)}}</td>
+                <td class="font-2">{{ago(failure.created_at)}}</td>
             </tr>
 
             </tbody>

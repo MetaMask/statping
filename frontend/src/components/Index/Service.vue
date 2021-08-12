@@ -6,13 +6,13 @@
   >
     <div class="d-flex">
       <router-link
-        class="no-decoration font-1 font-weight-bold"
+        class="no-decoration font-2 font-weight-bold"
         :to="serviceLink(service)"
       >
         {{ service.name }}
       </router-link>
       <span
-        class="py-1 px-3 ml-auto float-right"
+        class="ml-auto font-1 font-weight-bold"
         :class="{ 'operational' : service.status === 'Online', 'degraded': service.status === 'Degraded', 'partial-outage': service.status === 'Partial Outage','major-outage': service.status === 'Major Outage'}"
       >
         {{ service.status }}
@@ -35,14 +35,14 @@
         Today
       </div>
     </div>
-    <div class="row mt-1">
+    <div class="d-flex mt-1">
       <div
-        class="col-8 text-left service_note_2"
+        class="text-left service_note_2"
         :class="{'text-muted': service.online, 'text-danger': !service.online}"
       >
         {{ service_txt }}
       </div>
-      <div class="text-right service_note_2">
+      <div class="ml-auto text-right service_note_2">
         {{ service.online_30_days }}% uptime
       </div>
     </div>
@@ -100,6 +100,13 @@ export default {
 </script>
 
 <style scoped>
+.torus-service {
+    background: #ffffff;
+    border: 1px solid #f2f2f2;
+    box-sizing: border-box;
+    box-shadow: 0px 14px 28px rgba(46, 91, 255, 0.06);
+    border-radius: 6px;
+}
 .service_day {
   height: 50px;
 }
