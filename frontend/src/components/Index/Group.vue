@@ -23,7 +23,7 @@
         v-show="isLoading"
         class="pt-3"
       >
-        <VueSimpleSpinner size="small" />
+        <VueSimpleSpinner size="medium" />
       </div>
       <div
         v-show="!isLoading"
