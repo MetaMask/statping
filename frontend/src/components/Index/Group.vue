@@ -118,4 +118,7 @@ export default {
   box-shadow: 0px 14px 28px rgba(3, 100, 255, 0.06);
   border-radius: 6px;
 }
+button:focus {
+    outline: none;
+}
 </style>
