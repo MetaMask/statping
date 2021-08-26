@@ -7,7 +7,7 @@
         class="d-flex"
         :style="{ alignItems: 'center' }"
       >
-        <div class="font-4 font-weight-bold text-left">
+        <div class="group-header font-weight-bold text-left">
           {{ group.name }}
         </div>
         <div
