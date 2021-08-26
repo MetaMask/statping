@@ -11,6 +11,7 @@ type Group struct {
 	Name      string        `gorm:"column:name" json:"name"`
 	Public    null.NullBool `gorm:"default:true;column:public" json:"public"`
 	Order     int           `gorm:"default:0;column:order_id" json:"order_id"`
+	Status    string        `gorm:"-" json:"status"`
 	CreatedAt time.Time     `gorm:"column:created_at" json:"created_at"`
 	UpdatedAt time.Time     `gorm:"column:updated_at" json:"updated_at"`
 }

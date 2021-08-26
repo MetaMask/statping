@@ -44,6 +44,10 @@ class Api {
         return axios.get('api/services/metadata').then(response => (response.data));
     }
 
+    async servicesMetadataForGroup (id) {
+        return axios.get('api/services/metadata/'+id).then(response => (response.data));
+    }
+
     async service (id) {
         return axios.get('api/services/' + id).then(response => (response.data));
     }
@@ -66,6 +70,10 @@ class Api {
 
     async service_failures_data (id, start, end, group, fill = true) {
         return axios.get('api/services/' + id + '/failure_data?start=' + start + '&end=' + end + '&group=' + group + '&fill=' + fill).then(response => (response.data));
+    }
+
+    async service_uptime_data (id, start, end, group, fill = true) {
+        return axios.get('api/services/' + id + '/uptime?start=' + start + '&end=' + end + '&group=' + group + '&fill=' + fill).then(response => (response.data));
     }
 
     async service_uptime (id, start, end) {

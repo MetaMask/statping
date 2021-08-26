@@ -1,8 +1,6 @@
 package notifiers
 
 import (
-	"github.com/stretchr/testify/assert"
-	"github.com/stretchr/testify/require"
 	"github.com/statping/statping/database"
 	"github.com/statping/statping/types/core"
 	"github.com/statping/statping/types/failures"
@@ -10,6 +8,8 @@ import (
 	"github.com/statping/statping/types/null"
 	"github.com/statping/statping/types/services"
 	"github.com/statping/statping/utils"
+	"github.com/stretchr/testify/assert"
+	"github.com/stretchr/testify/require"
 	"testing"
 )
 

@@ -241,11 +241,26 @@ func SelectAllServices(start bool) (map[int64]*Service, error) {
 }
 
 func (s *Service) UpdateStats() *Service {
-	s.Online24Hours = s.OnlineDaysPercent(1)
+	s.OnlinePastHour = s.OnlineHoursPercent(1)
+	switch {
+	case s.OnlinePastHour > 90:
+		s.Status = Online
+		break
+	case s.OnlinePastHour > 50:
+		s.Status = Degraded
+		break
+	case s.OnlinePastHour > 25:
+		s.Status = PartialOutage
+		break
+	default:
+		s.Status = MajorOutage
+	}
+
 	s.Online7Days = s.OnlineDaysPercent(7)
+	s.Online30Days = s.OnlineDaysPercent(30)
+	s.Online24Hours = s.OnlineDaysPercent(1)
 	s.AvgResponse = s.AvgTime()
 	s.FailuresLast24Hours = s.FailuresSince(utils.Now().Add(-time.Hour * 24)).Count()
-
 	allFails := s.AllFailures()
 	if s.LastOffline.IsZero() {
 		lastFail := allFails.Last()
@@ -262,6 +277,26 @@ func (s *Service) UpdateStats() *Service {
 	return s
 }
 
+func (s *Service) UpdateStatsMetadata() *Service {
+	s.OnlinePastHour = s.OnlineHoursPercent(1)
+	s.Online30Days = s.OnlineDaysPercent(30)
+	s.FailuresLast24Hours = s.FailuresSince(utils.Now().Add(-time.Hour * 24)).Count()
+	switch {
+	case s.OnlinePastHour > 90:
+		s.Status = Online
+		break
+	case s.OnlinePastHour > 50:
+		s.Status = Degraded
+		break
+	case s.OnlinePastHour > 25:
+		s.Status = PartialOutage
+		break
+	default:
+		s.Status = MajorOutage
+	}
+	return s
+}
+
 // AvgTime will return the average amount of time for a service to response back successfully
 func (s Service) AvgTime() int64 {
 	return s.AllHits().Avg()
@@ -270,6 +305,12 @@ func (s Service) AvgTime() int64 {
 // OnlineDaysPercent returns the service's uptime percent within last 24 hours
 func (s Service) OnlineDaysPercent(days int) float32 {
 	ago := utils.Now().Add(-time.Duration(days) * types.Day)
+	return s.OnlineSince(ago)
+}
+
+// OnlineHoursPercent returns the service's uptime percent within last 24 hours
+func (s Service) OnlineHoursPercent(hours int) float32 {
+	ago := utils.Now().Add(-time.Duration(hours) * types.Hour)
 	return s.OnlineSince(ago)
 }
 

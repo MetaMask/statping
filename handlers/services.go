@@ -1,8 +1,7 @@
 package handlers
 
 import (
-	"net/http"
-
+	"fmt"
 	"github.com/gorilla/mux"
 	"github.com/statping/statping/database"
 	"github.com/statping/statping/types/errors"
@@ -10,6 +9,8 @@ import (
 	"github.com/statping/statping/types/hits"
 	"github.com/statping/statping/types/services"
 	"github.com/statping/statping/utils"
+	"net/http"
+	"strconv"
 )
 
 type serviceOrder struct {
@@ -176,6 +177,77 @@ func apiServiceFailureDataHandler(w http.ResponseWriter, r *http.Request) {
 	returnJson(objs, w, r)
 }
 
+func apiServiceUptimeDataHandler(w http.ResponseWriter, r *http.Request) {
+	service, err := findService(r)
+	if err != nil {
+		sendErrorJson(err, w, r)
+		return
+	}
+
+	failureQuery, err := database.ParseQueries(r, service.AllFailures())
+	if err != nil {
+		sendErrorJson(err, w, r)
+		return
+	}
+
+	failureData, err := failureQuery.GraphData(database.ByCount)
+	if err != nil {
+		sendErrorJson(err, w, r)
+		return
+	}
+
+	hitsQuery, err := database.ParseQueries(r, service.AllHits())
+	if err != nil {
+		sendErrorJson(err, w, r)
+		return
+	}
+
+	hitsData, err := hitsQuery.GraphData(database.ByCount)
+	if err != nil {
+		sendErrorJson(err, w, r)
+		return
+	}
+	hitsMap := make(map[string]int64)
+	for _, v := range hitsData {
+		hitsMap[v.Timeframe] = v.Amount
+	}
+
+	type UptimeData struct {
+		Timeframe string  `json:"timeframe"`
+		Amount    int64   `json:"amount"`
+		Uptime    float32 `json:"uptime"`
+	}
+	var response []UptimeData
+
+	for _, value := range failureData {
+		var uptime UptimeData
+		uptime.Timeframe = value.Timeframe
+		uptime.Amount = value.Amount
+
+		failureAmount := value.Amount
+		hitAmount := hitsMap[value.Timeframe]
+		log.WithField("timeframe", value.Timeframe).WithField("failureAmount", failureAmount).WithField("hitAmount", hitAmount).Info(service.Name)
+
+		if failureAmount == 0 {
+			uptime.Uptime = 100.00
+		} else if hitAmount == 0 {
+			uptime.Uptime = 0
+		} else {
+			avg := (float64(failureAmount) / float64(hitAmount)) * 100
+			avg = 100 - avg
+			if avg < 0 {
+				avg = 0
+			}
+			amount, _ := strconv.ParseFloat(fmt.Sprintf("%0.2f", avg), 10)
+			uptime.Uptime = float32(amount)
+		}
+
+		response = append(response, uptime)
+	}
+
+	returnJson(response, w, r)
+}
+
 func apiServicePingDataHandler(w http.ResponseWriter, r *http.Request) {
 	service, err := findService(r)
 	if err != nil {
@@ -287,6 +359,47 @@ func apiAllMetadataServicesHandler(r *http.Request) interface{} {
 		srvs = append(srvs, v)
 	}
 	return srvs
+}
+
+func apiServicesForGroupHandler(r *http.Request) interface{} {
+	vars := mux.Vars(r)
+	id := int(utils.ToInt(vars["id"]))
+	var (
+		srvs            []services.Service
+		totalPercentage float32
+		status          string
+	)
+	for _, v := range services.ForGroup(id) {
+		if !v.Public.Bool && !IsUser(r) {
+			continue
+		}
+		totalPercentage += v.OnlinePastHour
+		srvs = append(srvs, v)
+	}
+	onlinePastHour := totalPercentage / float32(len(srvs))
+	switch {
+	case onlinePastHour > 90:
+		status = services.Operational
+		break
+	case onlinePastHour > 50:
+		status = services.Degraded
+		break
+	case onlinePastHour > 25:
+		status = services.PartialOutage
+		break
+	default:
+		status = services.MajorOutage
+	}
+
+	type Result struct {
+		Services []services.Service `json:"services"`
+		Status   string             `json:"status"`
+	}
+
+	return Result{
+		Services: srvs,
+		Status:   status,
+	}
 }
 
 func servicesDeleteFailuresHandler(w http.ResponseWriter, r *http.Request) {

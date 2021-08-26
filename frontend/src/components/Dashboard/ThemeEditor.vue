@@ -6,7 +6,7 @@
             {{error}}
         </div>
 
-            <h6 v-if="directory" id="assets_dir" class="text-muted text-monospace text-sm-center font-1 mb-4">
+            <h6 v-if="directory" id="assets_dir" class="text-muted text-monospace text-sm-center font-2 mb-4">
                 {{$t('assets_dir')}}: {{directory}}
             </h6>
 

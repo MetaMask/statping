@@ -1,67 +1,121 @@
 <template>
-  <div class="col-12 full-col-12">
-    <h4
-      v-if="group.name !== 'Empty Group'"
-      class="group_header mb-3 mt-4 font-4"
-    >
-      {{ group.name }}
-    </h4>
-    <div class="row">
+  <!-- Group -->
+  <!-- torusstatus V5 -->
+  <VExpansionPanel>
+    <VExpansionPanelHeader expand-icon="$subgroup">
       <div
-        v-for="(service, index) in $store.getters.servicesInGroup(group.id)"
-        :key="index"
-        class="col-sm-12 col-lg-4 mb-4"
+        class="d-flex"
+        :style="{ alignItems: 'center' }"
       >
-        <div class="torus-service p-4">
-          <div class="d-flex">
-            <router-link
-              class="no-decoration font-1 font-weight-bold"
-              :to="serviceLink(service)"
-            >
-              {{ service.name }}
-            </router-link>
-            <span
-              class="badge py-1 px-3 ml-auto text-capitalize float-right"
-              :class="{'bg-success': service.online, 'bg-danger': !service.online }"
-            >
-              {{ service.online ? $t('online') : $t('offline') }}
-            </span>
-          </div>
-          <GroupServiceFailures :service="service" />
-          <!-- <IncidentsBlock :service="service" /> -->
+        <div class="font-4 font-weight-bold text-left">
+          {{ group.name }}
+        </div>
+        <div
+          class="py-1 px-3 ml-auto torus-font-3 font-weight-bold"
+          :class="{ 'operational' : group.status === 'Operational', 'degraded': group.status === 'Degraded', 'partial-outage': group.status === 'Partial Outage','major-outage': group.status === 'Major Outage'}"
+        >
+          {{ group.status }}
         </div>
       </div>
-    </div>
-  </div>
+    </VExpansionPanelHeader>
+    <VExpansionPanelContent>
+      <div
+        v-show="isLoading"
+        class="pt-3"
+      >
+        <VueSimpleSpinner size="medium" />
+      </div>
+      <div
+        v-show="!isLoading"
+        class="row py-4 mb-n4"
+      >
+        <div
+          v-for="(service, index) in $store.getters.servicesInGroup(group.id)"
+          :key="index"
+          class="col-sm-12 col-lg-4"
+        >
+          <Service
+            :service="service"
+            :groupid="group.id"
+            @finishload="finishLoad"
+          />
+        </div>
+      </div>
+    </VExpansionPanelContent>
+  </VExpansionPanel>
 </template>
 
 <script>
-import Api from '../../API';
-import GroupServiceFailures from './GroupServiceFailures';
-// import IncidentsBlock from "./IncidentsBlock";
+import Service from './Service';
+import VueSimpleSpinner from 'vue-simple-spinner';
 
 export default {
     name: 'Group',
     components: {
-        GroupServiceFailures,
-        // IncidentsBlock,
+        Service,
+        VueSimpleSpinner,
     },
     props: {
-        group: Object,
+        group: {
+            type: Object,
+            default: () => {}
+        },
     },
+    data () {
+        return {
+            isLoading: true,
+            readyServices : 0
+        };
+    },
+    computed: {
+        length () {
+            return this.$store.getters.servicesInGroup(this.group.id).length;
+        }
+    },
+    methods: {
+        finishLoad () {
+            this.readyServices ++;
+            if (this.length === this.readyServices) {
+                this.isLoading = false;
+            }
+        }
+    }
 };
 </script>
 
 <style scoped>
-.torus-service {
-    background: #ffffff;
-    border: 1px solid #f2f2f2;
-    box-sizing: border-box;
-    box-shadow: 0px 14px 28px rgba(46, 91, 255, 0.06);
-    border-radius: 6px;
-}
 .badge {
     background: #2dcc70;
     border-radius: 3px;
+}
+.operational {
+  color: #30CCA4;
+}
+.degraded{
+  color: #B7B8BD;
+}
+.partial-outage {
+  color: #FBC94A;
+}
+.major-outage {
+  color: #FB4A61;
+}
+
+/* Panel */
+.v-expansion-panel:not(:first-child) {
+  margin-top: 16px;
+}
+.v-expansion-panel:not(:first-child):after {
+  border-top: 0;
+}
+.v-expansion-panel--active+.v-expansion-panel {
+  margin-top: 64px;
+}
+.v-expansion-panel-header {
+  background: #FFFFFF;
+  border: 0;
+  box-sizing: border-box;
+  box-shadow: 0px 14px 28px rgba(3, 100, 255, 0.06);
+  border-radius: 6px;
 }
 </style>

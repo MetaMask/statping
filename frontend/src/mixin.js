@@ -21,6 +21,9 @@ export default Vue.mixin({
         startToday () {
             return startOfToday();
         },
+        endToday () {
+            return endOfToday();
+        },
         secondsHumanize (val) {
             return `${val} ${this.$t('second', val)}`;
         },

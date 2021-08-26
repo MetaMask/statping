@@ -67,6 +67,9 @@ export default new Vuex.Store({
         servicesNoGroup: state => state.services.filter(g => g.group_id === 0).sort((a, b) => a.order_id - b.order_id),
         groupsInOrder: state => state.groups.sort((a, b) => a.order_id - b.order_id),
         groupsClean: state => state.groups.filter(g => g.name !== '').sort((a, b) => a.order_id - b.order_id),
+        groupForID: (state) => (id) => {
+            return state.groups.find(g => g.id === id);
+        },
         groupsCleanInOrder: state => state.groups.filter(g => g.name !== '').sort((a, b) => a.order_id - b.order_id).sort((a, b) => a.order_id - b.order_id),
         serviceCheckins: (state) => (id) => {
             return state.checkins.filter(c => c.service_id === id);
@@ -102,6 +105,7 @@ export default new Vuex.Store({
         messageById: (state) => (id) => {
             return state.messages.find(m => m.id === id);
         },
+        isSystemFullyOperational: state => state.groups.filter(g => g.status !== 'Operational').length === 0
     },
     mutations: {
         setHasAllData (state, bool) {
@@ -121,6 +125,13 @@ export default new Vuex.Store({
         },
         setServices (state, services) {
             state.services = services;
+        },
+        appendServices (state, services) {
+            state.services.push(...services);
+        },
+        updateGroupStatus (state, { groupID, status }) {
+            const groupIndex = state.groups.findIndex(group => group.id === groupID);
+            state.groups[groupIndex].status = status;
         },
         setCheckins (state, checkins) {
             state.checkins = checkins;
@@ -169,8 +180,9 @@ export default new Vuex.Store({
         async loadRequired (context) {
             const groups = await Api.groups();
             context.commit('setGroups', groups);
-            const services = await Api.servicesMetadata();
-            context.commit('setServices', services);
+            for (let i = 0; i<groups.length; i++) {
+                await this.dispatch('getServicesForGroup', groups[i].id);
+            }
             const messages = await Api.messages();
             context.commit('setMessages', messages);
             const oauth = await Api.oauth();
@@ -193,6 +205,11 @@ export default new Vuex.Store({
             context.commit('setUsers', users);
             const oauth = await Api.oauth();
             context.commit('setOAuth', oauth);
+        },
+        async getServicesForGroup (context, groupID) {
+            const res = await Api.servicesMetadataForGroup(groupID);
+            context.commit('appendServices', res.services);
+            context.commit('updateGroupStatus', { groupID: groupID, status: res.status } );
         }
     }
 });

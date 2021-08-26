@@ -1,7 +1,18 @@
-@import 'variables';
-@import 'mixin';
+@import "variables";
+@import "mixin";
 
-.h1, .h2, .h3, .h4, .h5, .h6, h1, h2, h3, h4, h5, h6 {
+.h1,
+.h2,
+.h3,
+.h4,
+.h5,
+.h6,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-weight: bold;
 }
 
@@ -24,7 +35,7 @@
   background-color: #ffffffd4;
   border: 0;
   border-radius: 0;
-  box-shadow: 0px 3px 6px 1px rgba(0,0,0,0.08);
+  box-shadow: 0px 3px 6px 1px rgba(0, 0, 0, 0.08);
 }
 
 .btn-xs {
@@ -42,18 +53,30 @@
 }
 
 @-o-keyframes fadeIt {
-  0%   { background-color: #f5f5f5; }
-  50%  { background-color: #f2f2f2; }
-  100% { background-color: #f5f5f5; }
+  0% {
+    background-color: #f5f5f5;
+  }
+  50% {
+    background-color: #f2f2f2;
+  }
+  100% {
+    background-color: #f5f5f5;
+  }
 }
 @keyframes fadeIt {
-  0%   { background-color: #f5f5f5; }
-  50%  { background-color: #f2f2f2; }
-  100% { background-color: #f5f5f5; }
+  0% {
+    background-color: #f5f5f5;
+  }
+  50% {
+    background-color: #f2f2f2;
+  }
+  100% {
+    background-color: #f5f5f5;
+  }
 }
 
 .backgroundAnimated {
-  background-image:none !important;
+  background-image: none !important;
   -o-animation: fadeIt 1s ease-in-out;
   animation: fadeIt 1s ease-in-out;
   animation-iteration-count: infinite;
@@ -78,7 +101,6 @@
   .stats_area {
     display: none;
   }
-
 }
 
 .service-chart {
@@ -92,7 +114,7 @@
   text-align: left;
 }
 
-.chartmarker SPAN {
+.chartmarker span {
   font-size: 8pt;
   display: block;
   color: #b1b1b1;
@@ -103,8 +125,8 @@
 }
 
 .dropup .dropdown-menu {
-    border-radius: 8px 8px 8px 0;
-    background-color: #efefef;
+  border-radius: 8px 8px 8px 0;
+  background-color: #efefef;
 }
 
 .divided {
@@ -115,7 +137,7 @@
 
 .divider {
   flex-grow: 1;
-  border-bottom: 1px solid rgba(0,0,0,0.1);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
   margin: 0 20px 0 20px;
 }
 
@@ -136,7 +158,7 @@
   cursor: pointer;
 }
 
-.service_day SPAN {
+.service_day span {
   font-size: 6pt;
   color: white;
   margin: auto;
@@ -145,102 +167,102 @@
   margin-top: 4px;
 }
 
-  .service_scale {
-    width: 60pt;
-    float: left !important;
-    margin-right: 12pt;
-  }
+.service_scale {
+  width: 60pt;
+  float: left !important;
+  margin-right: 12pt;
+}
 
-  .slide-fade-enter-active {
-    transition: all .5s ease;
-  }
-  .slide-fade-leave-active {
-    transition: all .8s cubic-bezier(1.0, 0.5, 0.8, 1.0);
-  }
-  .slide-fade-enter, .slide-fade-leave-to
+.slide-fade-enter-active {
+  transition: all 0.5s ease;
+}
+.slide-fade-leave-active {
+  transition: all 0.8s cubic-bezier(1, 0.5, 0.8, 1);
+}
+.slide-fade-enter, .slide-fade-leave-to
     /* .slide-fade-leave-active below version 2.1.8 */ {
-    transform: translateX(10px);
-    opacity: 0;
-  }
+  transform: translateX(10px);
+  opacity: 0;
+}
 
-  .container {
-    padding-top: 20px;
-    padding-bottom: 25px;
-    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
-  }
+.container {
+  padding-top: 20px;
+  padding-bottom: 25px;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
 
-  .header-title {
-    color: $title-color;
-  }
+.header-title {
+  color: $title-color;
+}
 
-  .header-desc {
-    color: $description-color;
-  }
+.header-desc {
+  color: $description-color;
+}
 
-  .btn {
-    border-radius: $global-border-radius;
-  }
+.btn {
+  border-radius: $global-border-radius;
+}
 
-  .online_list .badge {
-    font-size: 8pt;
-    padding: 5px 7px;
-  }
+.online_list .badge {
+  font-size: 8pt;
+  padding: 5px 7px;
+}
 
-  .btn-sm {
-    line-height: 1.3;
-    font-size: 0.75rem;
-  }
+.btn-sm {
+  line-height: 1.3;
+  font-size: 0.75rem;
+}
 
-  .view_service_btn {
-    position: absolute;
-    bottom: -40px;
-    right: 40px;
-  }
+.view_service_btn {
+  position: absolute;
+  bottom: -40px;
+  right: 40px;
+}
 
-  .service_lower_info {
-    position: absolute;
-    bottom: -40px;
-    left: 40px;
-    color: #d1ffca;
-    font-size: 0.85rem;
-  }
+.service_lower_info {
+  position: absolute;
+  bottom: -40px;
+  left: 40px;
+  color: #d1ffca;
+  font-size: 0.85rem;
+}
 
-  .lg_number {
-    font-size: $service-stats-size;
-    font-weight: bold;
-    display: block;
-    color: $service-stats-color;
-  }
+.lg_number {
+  font-size: $service-stats-size;
+  font-weight: bold;
+  display: block;
+  color: $service-stats-color;
+}
 
-  .stats_area {
-    text-align: center;
-    line-height: 1.3;
-  }
+.stats_area {
+  text-align: center;
+  line-height: 1.3;
+}
 
-  .lower_canvas {
-    height: 3.4rem;
-    width: 100%;
-    padding: 15px 10px;
-    margin-left: 0px !important;
-    margin-right: 0px !important;
-  }
+.lower_canvas {
+  height: 3.4rem;
+  width: 100%;
+  padding: 15px 10px;
+  margin-left: 0px !important;
+  margin-right: 0px !important;
+}
 
-  .lower_canvas SPAN {
-    font-size: 1rem;
-    color: $service-description-color
-  }
+.lower_canvas span {
+  font-size: 1rem;
+  color: $service-description-color;
+}
 
-  .font-0 {
-    font-size: 0.35rem;
-  }
+.font-0 {
+  font-size: 0.35rem;
+}
 
-  .font-1 {
-    font-size: 0.85rem;
-  }
+.font-1 {
+  font-size: 0.75rem;
+}
 
-  .font-2 {
-    font-size: 0.85rem;
-  }
+.font-2 {
+  font-size: 0.85rem;
+}
 
 .font-3 {
   font-size: 1.1rem;
@@ -290,61 +312,61 @@
   color: $subtitle-color;
 }
 
-  .badge {
-    color: white;
-    border-radius: $global-border-radius;
-  }
+.badge {
+  color: white;
+  border-radius: $global-border-radius;
+}
 
-  .btn-group {
-    height: 25px;
+.btn-group {
+  height: 25px;
 
-    & A {
-      padding: 0.1rem .75rem;
-      font-size: 0.8rem;
-    }
+  & a {
+    padding: 0.1rem 0.75rem;
+    font-size: 0.8rem;
   }
+}
 
-  .no-decoration {
-    color: black;
-    text-decoration: none;
-  }
+.no-decoration {
+  color: black;
+  text-decoration: none;
+}
 
-  .no-decoration:HOVER {
-    color: #2b2b2b;
-    text-decoration: none;
-  }
+.no-decoration:hover {
+  color: #2b2b2b;
+  text-decoration: none;
+}
 
-  .btn-white {
-    background-color: white;
-    border: 1px solid #d8d8d8;
-    color: #767676;
-  }
+.btn-white {
+  background-color: white;
+  border: 1px solid #d8d8d8;
+  color: #767676;
+}
 
-  .btn-white:hover {
-    background-color: #fcfcfc;
-    border: 1px solid #bdbdbd;
-    color: #767676;
-  }
+.btn-white:hover {
+  background-color: #fcfcfc;
+  border: 1px solid #bdbdbd;
+  color: #767676;
+}
 
-  .braker {
-    border-top: 1px solid rgba(0, 0, 0, 0.10);
-    width: 98%;
-    display: block;
-    margin: 0 auto;
-  }
+.braker {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  width: 98%;
+  display: block;
+  margin: 0 auto;
+}
 
-  .text-dim {
-    color: #a0a0a0;
-  }
+.text-dim {
+  color: #a0a0a0;
+}
 
-  .json-field {
-    font-size: 10pt;
-  }
+.json-field {
+  font-size: 10pt;
+}
 
-  .cm-bracketer {
-    color: #a011c9;
-    font-weight: bold;
-  }
+.cm-bracketer {
+  color: #a011c9;
+  font-weight: bold;
+}
 
 .cm-var-highlight {
   color: #0fa50f;
@@ -356,133 +378,157 @@
   font-weight: bold;
 }
 
-  .chart-container {
-    position: relative;
-    height: 240px;
-    width: 100%;
-    overflow: hidden;
-  }
+.chart-container {
+  position: relative;
+  height: 240px;
+  width: 100%;
+  overflow: hidden;
+}
 
-  .service-chart-container {
-    position: relative;
-    height: 400px;
-    width: 100%;
-  }
+.service-chart-container {
+  position: relative;
+  height: 400px;
+  width: 100%;
+}
 
-  .service-chart-heatmap {
-    position: relative;
-    height: 180px;
-    width: 100%;
-  }
+.service-chart-heatmap {
+  position: relative;
+  height: 180px;
+  width: 100%;
+}
 
-  .btn-primary {
-    background-color: $primary-color;
-    border-color: darken($primary-color, 17%);
-    color: white;
-    @include dynamic-color($success-color);
-  }
+.btn-primary {
+  background-color: $primary-color;
+  border-color: darken($primary-color, 17%);
+  color: white;
+  @include dynamic-color($success-color);
+}
 
-  .btn-success {
-    background-color: $success-color;
-    @include dynamic-color($success-color);
-  }
+.btn-success {
+  background-color: $success-color;
+  @include dynamic-color($success-color);
+}
 
-  .btn-danger {
-    background-color: $danger-color;
-    @include dynamic-color($danger-color);
-  }
+.btn-danger {
+  background-color: $danger-color;
+  @include dynamic-color($danger-color);
+}
 
-  .bg-success {
-    background-color: $success-color !important;
-  }
+.bg-success {
+  background-color: $success-color !important;
+}
 
-  .bg-danger {
-    background-color: $danger-color !important;
-  }
+.bg-danger {
+  background-color: $danger-color !important;
+}
 
-  .bg-success .dyn-dark {
-    background-color: darken($success-color, 10%) !important;
-  }
+.bg-success .dyn-dark {
+  background-color: darken($success-color, 10%) !important;
+}
 
-  .bg-danger .dyn-dark {
-    background-color: darken($danger-color, 10%) !important;
-  }
+.bg-danger .dyn-dark {
+  background-color: darken($danger-color, 10%) !important;
+}
 
-  @keyframes fadeInOut {
-    0%   { opacity:1; }
-    50%  { opacity:0.3; }
-    100% { opacity:1; }
+@keyframes fadeInOut {
+  0% {
+    opacity: 1;
   }
-  @-o-keyframes fadeInOut {
-    0%   { opacity:1; }
-    50%  { opacity:0.3; }
-    100% { opacity:1; }
+  50% {
+    opacity: 0.3;
   }
-  @-moz-keyframes fadeInOut {
-    0%   { opacity:1; }
-    50%  { opacity:0.3; }
-    100% { opacity:1; }
+  100% {
+    opacity: 1;
   }
-  @-webkit-keyframes fadeInOut {
-    0%   { opacity:1; }
-    50%  { opacity:0.3; }
-    100% { opacity:1; }
+}
+@-o-keyframes fadeInOut {
+  0% {
+    opacity: 1;
   }
-  .animate-fader {
-    -webkit-animation: fadeInOut 1s infinite;
-    -moz-animation: fadeInOut 1s infinite;
-    -o-animation: fadeInOut 1s infinite;
-    animation: fadeInOut 1s infinite;
+  50% {
+    opacity: 0.3;
   }
+  100% {
+    opacity: 1;
+  }
+}
+@-moz-keyframes fadeInOut {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@-webkit-keyframes fadeInOut {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.animate-fader {
+  -webkit-animation: fadeInOut 1s infinite;
+  -moz-animation: fadeInOut 1s infinite;
+  -o-animation: fadeInOut 1s infinite;
+  animation: fadeInOut 1s infinite;
+}
 
-  .sortable_drag {
-    background-color: #0000000f;
-  }
+.sortable_drag {
+  background-color: #0000000f;
+}
 
-  .switch_btn {
-    float: right;
-    margin: -1px 0px 0px 0px;
-    display: block;
-  }
+.switch_btn {
+  float: right;
+  margin: -1px 0px 0px 0px;
+  display: block;
+}
 
-  #start_container {
-    position: absolute;
-    z-index: 99999;
-    margin-top: 20px;
-  }
+#start_container {
+  position: absolute;
+  z-index: 99999;
+  margin-top: 20px;
+}
 
-  #end_container {
-    position: absolute;
-    z-index: 99999;
-    margin-top: 20px;
-    right: 0;
-  }
+#end_container {
+  position: absolute;
+  z-index: 99999;
+  margin-top: 20px;
+  right: 0;
+}
 
-  .pointer {
-    cursor: pointer;
-  }
+.pointer {
+  cursor: pointer;
+}
 
-  .jumbotron {
-    background-color: rgba(0,0,0,0);
-  }
+.jumbotron {
+  background-color: rgba(0, 0, 0, 0);
+}
 
-  .toggle-service {
-    font-size: 18pt;
-    float: left;
-    margin: 2px 3px 0 0;
-    cursor: pointer;
-  }
+.toggle-service {
+  font-size: 18pt;
+  float: left;
+  margin: 2px 3px 0 0;
+  cursor: pointer;
+}
 
-  /* Enter and leave animations can use different */
-  /* durations and timing functions.              */
-  .slide-fade-enter-active {
-    transition: all .3s ease;
-  }
-  .slide-fade-leave-active {
-    transition: all .8s cubic-bezier(1.0, 0.5, 0.8, 1.0);
-  }
-  .slide-fade-enter, .slide-fade-leave-to
+/* Enter and leave animations can use different */
+/* durations and timing functions.              */
+.slide-fade-enter-active {
+  transition: all 0.3s ease;
+}
+.slide-fade-leave-active {
+  transition: all 0.8s cubic-bezier(1, 0.5, 0.8, 1);
+}
+.slide-fade-enter, .slide-fade-leave-to
     /* .slide-fade-leave-active below version 2.1.8 */ {
-    transform: translateX(10px);
-    opacity: 0;
-  }
+  transform: translateX(10px);
+  opacity: 0;
+}

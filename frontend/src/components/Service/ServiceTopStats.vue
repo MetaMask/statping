@@ -4,7 +4,7 @@
       <span class="font-5 d-block font-weight-bold">
         {{ humanTime(service.avg_response) }}
       </span>
-      <span class="font-1 subtitle">
+      <span class="font-2 subtitle">
         {{ $t('average_response') }}
       </span>
     </div>
@@ -12,7 +12,7 @@
       <span class="font-5 d-block font-weight-bold">
         {{ service.online_24_hours }} %
       </span>
-      <span class="font-1 subtitle">
+      <span class="font-2 subtitle">
         Uptime last 24 hours
       </span>
     </div>
@@ -20,7 +20,7 @@
       <span class="font-5 d-block font-weight-bold">
         {{ service.online_7_days }} %
       </span>
-      <span class="font-1 subtitle">
+      <span class="font-2 subtitle">
         Uptime last 7 days
       </span>
     </div>

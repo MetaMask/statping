@@ -34,8 +34,8 @@
           to="/"
           class="text-black-50 text-decoration-none"
         >
-          {{ core.name }}
-        </router-link> - <span class="text-muted">
+          {{ this.$store.getters.groupForID(service.group_id).name }}
+        </router-link> : <span class="text-muted">
           {{ service.name }}
         </span>
         <span
@@ -78,7 +78,7 @@
                 @on-change="reload"
               />
               <small class="d-block">
-                From {{ this.format(new Date(start_time)) }}
+                From {{ format(new Date(start_time)) }}
               </small>
             </div>
             <div class="col">
@@ -161,14 +161,14 @@
               :service="service"
             />
           </div>
-          <div>
+          <!-- <div>
             <FailuresBarChart
               :service="service"
               :start="start_time.toString()"
               :end="end_time.toString()"
               :group="group"
             />
-          </div>
+          </div> -->
         </div>
         <div
           v-else
@@ -184,7 +184,7 @@
         </div>
       </div>
 
-      <div class="card text-black-50 bg-white mb-3">
+      <!-- <div class="card text-black-50 bg-white mb-3">
         <div class="card-header text-capitalize">
           Service Failures
         </div>
@@ -193,7 +193,7 @@
             <ServiceHeatmap :service="service" />
           </div>
         </div>
-      </div>
+      </div> -->
     </div>
   </div>
 </template>
